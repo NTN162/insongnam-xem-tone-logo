@@ -84,21 +84,21 @@
         position:sticky;top:0;z-index:60;background:var(--surface);
         border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(122,26,20,.05);
       }
-      .header-in{display:flex;align-items:center;gap:26px;min-height:74px}
+      .header-in{display:flex;align-items:center;gap:18px;min-height:74px;flex-wrap:nowrap}
       .logo{display:flex;align-items:center;gap:12px;flex:none}
       .logo-img{
         height:60px;width:auto;flex:none;background:#fff;border-radius:14px;
         border:1px solid var(--line);padding:3px;
       }
       .foot-brand .logo-img{height:76px;border:0;padding:5px}
-      .logo-name{font-weight:900;font-size:1.28rem;letter-spacing:.01em;line-height:1.1;color:var(--ink)}
+      .logo-name{font-weight:900;font-size:1.28rem;letter-spacing:.01em;line-height:1.1;color:var(--ink);white-space:nowrap}
       .logo-name em{font-style:normal;color:var(--accent)}
-      .logo-sub{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-      nav.main{margin-left:auto}
-      nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+      .logo-sub{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+      nav.main{margin-left:auto;flex:none}
+      nav.main ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:nowrap}
       nav.main a{
-        display:inline-flex;align-items:center;gap:5px;padding:10px 13px;border-radius:10px;
-        font-weight:600;font-size:.95rem;min-height:2.75rem;
+        display:inline-flex;align-items:center;gap:5px;padding:10px 10px;border-radius:10px;
+        font-weight:600;font-size:.92rem;min-height:2.75rem;white-space:nowrap;
       }
       nav.main a:hover{background:var(--surface-2);color:var(--brand)}
       .has-drop{position:relative}
@@ -108,10 +108,21 @@
         opacity:0;visibility:hidden;transform:translateY(6px);transition:.18s ease;z-index:70;
       }
       .has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none}
-      .drop a{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:9px 12px;border-radius:9px}
+      .drop a{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:9px 12px;border-radius:9px;white-space:normal}
       .drop a small{color:var(--muted);font-weight:500;font-size:.8rem}
       .drop a:hover{background:var(--brand-tint)}
-      .header-cta{flex:none}
+      .header-cta{flex:none;white-space:nowrap;padding:12px 20px}
+      /* Dải desktop hẹp: siết thêm để menu luôn nằm gọn 1 hàng, không gãy chữ */
+      @media (min-width:1021px) and (max-width:1340px){
+        .header-in{gap:12px}
+        .logo{gap:10px}
+        .logo-img{height:50px}
+        .logo-name{font-size:1.08rem}
+        .logo-sub{font-size:.6rem;letter-spacing:.07em}
+        nav.main ul{gap:0}
+        nav.main a{font-size:.85rem;padding:8px 7px}
+        .header-cta{font-size:.9rem;padding:11px 16px}
+      }
       .burger{
         display:none;margin-left:auto;background:var(--surface-2);border:1px solid var(--line);
         width:46px;height:46px;border-radius:12px;cursor:pointer;place-items:center;color:var(--ink);
